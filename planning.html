@@ -31,7 +31,7 @@
     .hero { background: var(--ocean); padding: 130px 48px 72px; position: relative; overflow: hidden; }
     .hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(74,143,168,0.2) 0%, transparent 60%); pointer-events:none; }
     .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
-    .tool-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.14); border-radius: 3px; }
+    .tool-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.14); border-radius: 3px; }
     .tool-tabs a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); text-decoration: none; padding: 8px 14px; border-radius: 2px; transition: background .2s, color .2s; }
     .tool-tabs a:hover { color: var(--white); }
     .tool-tabs a.active { background: var(--burnt); color: var(--white); }
@@ -129,7 +129,7 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <div class="tool-tabs"><a href="/dashboard.html">Trade Lane</a><a class="active" href="/planning.html">Inventory Planning</a><a href="/pricing.html">Pricing</a></div>
+    <div class="tool-tabs"><a href="/accounts.html">Accounts</a><a href="/dashboard.html">Trade Lane</a><a class="active" href="/planning.html">Inventory Planning</a><a href="/pricing.html">Pricing</a></div>
     <p class="hero-label">Interactive Tool · Inventory Planning</p>
     <h1>How much to keep,<br>and <em>when to reorder.</em></h1>
     <p class="hero-sub">Four planning calculators: segment the portfolio, set safety stock and reorder points, size orders, and check whether the forecast is accurate and unbiased. Every input is editable.</p>
