@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Spot Quote Builder · Juan Pablo Ramírez</title>
+  <meta name="description" content="A truckload spot quote builder: carrier cost estimate, fuel, accessorials, and a margin set by win probability instead of a flat markup." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/s/s.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="https://jpr23.github.io">Portfolio</a>
+  <span class="nav-logo">Juan Pablo Ramírez</span>
+  <div class="nav-jump"><a href="#builder">Quote</a><a href="#board">Lane board</a><a href="#method">Method</a></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="ws-tag">Work sample · Prepared for White Star Logistics</span>
+    <p class="hero-label">Spot Pricing Analyst · Truckload</p>
+    <h1>Quote fast,<br><em>and know why the number is right.</em></h1>
+    <p class="hero-sub">How I would build a spot quote: estimate what a carrier will take on the lane today, add fuel and accessorials, then set the margin by the odds of winning the load instead of a flat markup. Pick a lane, change the conditions, and watch the quote move.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built by</span><span class="meta-value">Juan Pablo Ramírez</span></div>
+      <div class="meta-item"><span class="meta-label">Data</span><span class="meta-value">Synthetic lane benchmarks</span></div>
+      <div class="meta-item"><span class="meta-label">Method</span><span class="meta-value">Buy rate + expected-profit margin</span></div>
+      <div class="meta-item"><span class="meta-label">Date</span><span class="meta-value">December 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="case-index">
+  <div class="case-index-inner">
+    <a href="#builder"><span class="ci-num">01 · Quote</span><span class="ci-name">Spot quote builder</span><span class="ci-stat" id="ci1"></span></a>
+    <a href="#board"><span class="ci-num">02 · Lanes</span><span class="ci-name">Daily lane board</span><span class="ci-stat">12 lanes, 3 equipment types</span></a>
+    <a href="#method"><span class="ci-num">03 · Method</span><span class="ci-name">How I'd work the desk</span><span class="ci-stat">Log every quote, won or lost</span></a>
+  </div>
+</div>
+
+<main class="main">
+
+<section id="builder">
+  <p class="section-label">01 · Spot quote builder</p>
+  <h2 class="section-title">One load, one lane.<br><em>What do we quote?</em></h2>
+  <p class="section-intro">The carrier cost is a <strong>range, not a number</strong>: it moves with lead time, the direction of the market, and how volatile the lane is. The quote then trades margin against the chance of winning. A 25% markup that wins 1 in 10 loads makes less than 12% that wins 6 in 10.</p>
+
+  <div class="stack">
+    <div class="card">
+      <p class="sub-label">The load</p>
+      <div class="grid g3">
+        <div class="input-group"><label class="input-label" for="lane">Lane</label><select id="lane"></select></div>
+        <div class="input-group"><label class="input-label">Equipment</label>
+          <div class="seg" id="equip"><button data-v="V" class="on">Dry van</button><button data-v="R">Reefer</button><button data-v="F">Flatbed</button></div></div>
+        <div class="input-group"><label class="input-label" for="diesel">Diesel, $/gal <output id="fscOut"></output></label><input type="number" id="diesel" value="3.75" step="0.05" min="2" max="7"></div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="input-group"><label class="input-label">Pickup</label>
+          <div class="seg" id="lead"><button data-v="0">Same day</button><button data-v="1" class="on">Next day</button><button data-v="2">2+ days</button></div></div>
+        <div class="input-group"><label class="input-label">Market on this lane</label>
+          <div class="seg" id="mkt"><button data-v="1">Tightening</button><button data-v="0" class="on">Flat</button><button data-v="-1">Softening</button></div></div>
+        <div class="input-group"><label class="input-label">Accessorials</label>
+          <div class="checks"><label><input type="checkbox" id="assist"> Driver assist</label><label><input type="checkbox" id="haz"> Hazmat</label><label><input type="number" id="stops" value="0" min="0" max="5" step="1"> extra stops</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sub-label">The quote</p>
+      <div class="input-group" style="margin-bottom:22px">
+        <label class="input-label" for="margin">Margin over carrier cost <output id="mOut"></output></label>
+        <input type="range" id="margin" min="0" max="35" step="0.5" value="14">
+      </div>
+      <div class="results r4">
+        <div class="cell"><div class="cell-label">Carrier cost</div><div class="cell-value" id="rBuy"></div><div class="cell-note" id="rBuyR"></div></div>
+        <div class="cell hl"><div class="cell-label">Quote to shipper</div><div class="cell-value" id="rSell"></div><div class="cell-note" id="rSellN"></div></div>
+        <div class="cell"><div class="cell-label">Win probability</div><div class="cell-value" id="rWin"></div><div class="cell-note">at this margin</div></div>
+        <div class="cell"><div class="cell-label">Expected profit / quote</div><div class="cell-value" id="rEV"></div><div class="cell-note" id="rEVn"></div></div>
+      </div>
+      <svg class="chart" id="curve" viewBox="0 0 860 250" style="margin-top:22px" role="img" aria-label="Win probability and expected profit by margin"></svg>
+      <div class="legend"><span style="--c:var(--ocean-light)">Win probability</span><span style="--c:var(--burnt)">Expected profit per quote</span><span style="--c:var(--ocean)">Your margin</span></div>
+      <p class="formula">Carrier cost = <code>miles × (linehaul $/mi × pickup × market + fuel $/mi) + accessorials</code>. Fuel = <code>(diesel − $1.25) ÷ 6 mpg</code> per mile. Win probability falls as margin rises past what the lane usually clears; it holds up better on same-day loads and tight markets, where shippers pay for certainty.</p>
+      <div class="insight" id="advice" style="margin-top:18px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <p class="section-label">02 · Daily lane board</p>
+  <h2 class="section-title">Start the day knowing<br><em>which lanes to hold firm on.</em></h2>
+  <p class="section-intro">The same view for every lane at today's settings: estimated carrier cost, how the lane moved in four weeks, how volatile it is, and the quote with the best expected profit. <strong>Click a lane</strong> to load it in the builder.</p>
+  <div class="tbl-wrap"><table id="tbl"><thead><tr><th>Lane</th><th>Miles</th><th>Equip.</th><th>Carrier cost</th><th>4-wk trend</th><th>Volatility</th><th>Best quote</th><th>Margin</th><th>Call</th></tr></thead><tbody></tbody></table></div>
+  <p class="formula">Headhaul lanes (more freight than trucks leaving the area, like northbound out of Laredo or McAllen) hold price. Backhaul lanes are where carriers want to get home, so the buy rate can be pushed down. High-volatility lanes get a short quote expiry.</p>
+</section>
+
+<section id="method">
+  <p class="section-label">03 · Method</p>
+  <h2 class="section-title">How I'd work<br><em>the spot desk.</em></h2>
+  <div class="two">
+    <div class="card">
+      <p class="sub-label">Every quote</p>
+      <ol class="steps">
+        <li><span><strong>Lane first.</strong> Pull the lane's recent spot and contract history and the market benchmark (DAT or the internal tool), and check if it's headhaul or backhaul today.</span></li>
+        <li><span><strong>Cost as a range.</strong> Price the low and high carrier cost, not one point, and add fuel and accessorials line by line so nothing gets eaten later.</span></li>
+        <li><span><strong>Margin by odds.</strong> Price where expected profit peaks, then adjust for the customer: a shipper who books 40 loads a month gets a sharper number than a one-off.</span></li>
+        <li><span><strong>Short expiry on volatile lanes.</strong> A quote on a tightening lane is good for hours, not days.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="sub-label">Every week</p>
+      <ol class="steps">
+        <li><span><strong>Log every quote</strong>, won or lost, with the price and the reason. Without lost quotes there is no win curve, only guesses.</span></li>
+        <li><span><strong>Lost-quote review by lane.</strong> If a lane loses 8 of 10 quotes, the benchmark is stale or the margin is wrong; if it wins 10 of 10, we're leaving money on the table.</span></li>
+        <li><span><strong>Buy-side check.</strong> Compare quoted carrier cost against what we actually paid to cover, by lane, so the cost estimate gets better every week.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Where this comes from</p>
+  <h2 class="section-title">I've priced freight<br><em>from the shipper's side.</em></h2>
+  <div class="card proof">
+    <div><b>Ningbo Market Union Group</b><span>Managed China to Mexico FCL shipments (FOB and DDP) for retail accounts including Liverpool and Coppel. Compared forwarder quotes per container, surcharges included, across 4 forwarders and picked on cost and transit time.</span></div>
+    <div><b>Chiloko</b><span>Coordinated monthly cross-border shipments from Monterrey to Texas with carriers and customs brokers, and periodically requested competitor quotes to stay current on rates.</span></div>
+    <div><b>Boom Bite</b><span>I pick the carrier and service for 2 to 3 parcel shipments a day on cost, transit time and surcharges (weight, dimensional, remote zone).</span></div>
+    <div><b>Portfolio</b><span>A carrier rate increase on 2,000 shipments with re-routing, and a three-vendor rate card comparison: <a href="/pricing.html" style="color:var(--ocean)">Pricing &amp; Cost Analysis</a>.</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">What I haven't done yet: build spot quotes inside a brokerage. This page is how I would approach it on day one. All rates here are synthetic and illustrative, not market quotes.</p>
+</section>
+
+<section>
+  <p class="section-label">First 30 days</p>
+  <h2 class="section-title">What I'd do<br><em>at White Star.</em></h2>
+  <div class="card">
+    <ol class="steps">
+      <li><span><strong>Week 1:</strong> learn the desk's top 20 lanes and customers, the quoting tool, and how DAT and internal history are used today.</span></li>
+      <li><span><strong>Week 2:</strong> quote alongside the team on US Eastern hours, and start a simple log of every quote with price, outcome and reason lost.</span></li>
+      <li><span><strong>Weeks 3 to 4:</strong> first lost-quote review by lane, and a short list of lanes where we're consistently too high or too low.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="cta">
+  <div><strong>Juan Pablo Ramírez</strong>Mexico City · Spanish and English · jprc007@gmail.com</div>
+  <a href="mailto:jprc007@gmail.com?subject=Spot%20Pricing%20Analyst">Email me</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  <span class="logo">Juan Pablo Ramírez</span>
+  <span class="copy"><a href="https://jpr23.github.io">jpr23.github.io</a> · <a href="https://linkedin.com/in/juan--pablo--ramirez" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+<script>
+// Synthetic lane benchmarks. Linehaul $/mile excludes fuel. vol = typical spread of carrier cost; trend = 4-week change; hh = headhaul(1) / balanced(0) / backhaul(-1)
+const LANES = [
+  {o:"Laredo, TX", d:"Chicago, IL", mi:1390, v:2.05, trend:4.2, vol:.11, hh:1},
+  {o:"Laredo, TX", d:"Atlanta, GA", mi:1005, v:2.12, trend:3.1, vol:.10, hh:1},
+  {o:"McAllen, TX", d:"Philadelphia, PA", mi:1775, v:2.02, trend:6.8, vol:.14, hh:1, eq:"R"},
+  {o:"Dallas, TX", d:"Atlanta, GA", mi:780, v:2.18, trend:1.2, vol:.08, hh:0},
+  {o:"Atlanta, GA", d:"Dallas, TX", mi:780, v:1.84, trend:-2.4, vol:.09, hh:-1},
+  {o:"Houston, TX", d:"Memphis, TN", mi:565, v:2.30, trend:0.6, vol:.08, hh:0},
+  {o:"Memphis, TN", d:"Houston, TX", mi:565, v:2.04, trend:-1.8, vol:.09, hh:-1},
+  {o:"El Paso, TX", d:"Los Angeles, CA", mi:800, v:1.78, trend:-3.5, vol:.12, hh:-1},
+  {o:"Los Angeles, CA", d:"Phoenix, AZ", mi:370, v:2.95, trend:2.0, vol:.10, hh:1},
+  {o:"Chicago, IL", d:"Columbus, OH", mi:355, v:2.88, trend:0.4, vol:.07, hh:0},
+  {o:"Newark, NJ", d:"Charlotte, NC", mi:630, v:2.40, trend:1.5, vol:.09, hh:1},
+  {o:"Charlotte, NC", d:"Newark, NJ", mi:630, v:2.02, trend:-0.9, vol:.08, hh:-1}
+];
+const EQ = {V:{name:"Dry van", add:0}, R:{name:"Reefer", add:.38}, F:{name:"Flatbed", add:.55}};
+const LEAD = [1.12, 1.05, 1.00], LEADN = ["same day","next day","2+ days"];
+const MKT = {"1":1.06, "0":1.00, "-1":0.95};
+const $ = id => document.getElementById(id);
+const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+const st = {lane:0, eq:"V", lead:1, mkt:"0"};
+
+function cost(L, eq, lead, mkt){
+  const diesel = +$("diesel").value || 3.75;
+  const fsc = Math.max(0, (diesel - 1.25) / 6);
+  const haz = $("haz").checked;
+  const lh = (L.v + EQ[eq].add) * LEAD[lead] * MKT[mkt] * (haz ? 1.05 : 1);
+  const acc = (+$("stops").value || 0) * 75 + ($("assist").checked ? 100 : 0) + (haz ? 150 : 0);
+  const mid = L.mi * (lh + fsc) + acc;
+  return {mid, lo: mid * (1 - L.vol/2), hi: mid * (1 + L.vol/2), fsc};
+}
+// Win probability vs margin: logistic around the margin the lane usually clears
+function m50(L, lead, mkt){ return 13 + (lead===0 ? 4 : lead===1 ? 1.5 : 0) + (+mkt) * 2 + L.hh * 1.5; }
+function win(m, L, lead, mkt){ return 1 / (1 + Math.exp((m - m50(L,lead,mkt)) / 3.2)); }
+function best(L, lead, mkt, buy){
+  let b = {m:0, ev:-1};
+  for (let m = 0; m <= 35; m += 0.5){ const ev = win(m,L,lead,mkt) * buy * m/100; if (ev > b.ev) b = {m, ev}; }
+  return b;
+}
+
+function seg(id, key){
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
+    $(id).querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    st[key] = key === "lead" ? +b.dataset.v : b.dataset.v; render();
+  });
+}
+function setSeg(id, v){ $(id).querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v == v)); }
+
+function chart(L, buy, m){
+  const W=860,H=250,pl=48,pr=56,pt=14,pb=34, x = v => pl + v/35*(W-pl-pr);
+  let maxEV = 0; const pts = [];
+  for (let k=0;k<=35;k+=0.5){ const p = win(k,L,st.lead,st.mkt), ev = p*buy*k/100; maxEV = Math.max(maxEV, ev); pts.push([k,p,ev]); }
+  const yP = p => pt + (1-p)*(H-pt-pb), yE = e => pt + (1-e/maxEV)*(H-pt-pb);
+  let s = "";
+  for (let g=0; g<=1; g+=0.25){ const y = yP(g); s += `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#ddd6c8" stroke-width="1"/><text x="${pl-8}" y="${y+4}" font-size="11" fill="#7a6f60" text-anchor="end">${Math.round(g*100)}%</text><text x="${W-pr+8}" y="${y+4}" font-size="11" fill="#bf5700">${usd(maxEV*g)}</text>`; }
+  for (let k=0;k<=35;k+=5) s += `<text x="${x(k)}" y="${H-12}" font-size="11" fill="#7a6f60" text-anchor="middle">${k}%</text>`;
+  s += `<polyline fill="none" stroke="#4a8fa8" stroke-width="2.5" points="${pts.map(q=>x(q[0])+","+yP(q[1])).join(" ")}"/>`;
+  s += `<polyline fill="none" stroke="#bf5700" stroke-width="2.5" points="${pts.map(q=>x(q[0])+","+yE(q[2])).join(" ")}"/>`;
+  s += `<line x1="${x(m)}" x2="${x(m)}" y1="${pt}" y2="${H-pb}" stroke="#1a3a4a" stroke-width="2"/>`;
+  const b = best(L,st.lead,st.mkt,buy);
+  s += `<circle cx="${x(b.m)}" cy="${yE(b.ev)}" r="5" fill="#bf5700"/><text x="${x(b.m)+8}" y="${yE(b.ev)-8}" font-size="11" fill="#bf5700">best ${b.m}%</text>`;
+  $("curve").innerHTML = s;
+}
+
+function render(){
+  const L = LANES[st.lane], c = cost(L, st.eq, st.lead, st.mkt), m = +$("margin").value;
+  const sell = c.mid * (1 + m/100), p = win(m, L, st.lead, st.mkt), ev = p * (sell - c.mid), b = best(L, st.lead, st.mkt, c.mid);
+  $("mOut").textContent = m.toFixed(1) + "%";
+  $("fscOut").textContent = "fuel $" + c.fsc.toFixed(2) + "/mi";
+  $("rBuy").textContent = usd(c.mid);
+  $("rBuyR").textContent = `range ${usd(c.lo)} to ${usd(c.hi)}`;
+  $("rSell").textContent = usd(sell);
+  $("rSellN").textContent = `$${(sell / L.mi).toFixed(2)}/mi all-in · ${usd(sell - c.mid)} margin`;
+  $("rWin").textContent = Math.round(p*100) + "%";
+  $("rEV").textContent = usd(ev);
+  $("rEVn").textContent = `best at ${b.m}%: ${usd(b.ev)}`;
+  $("ci1").textContent = `${L.o.split(",")[0]} → ${L.d.split(",")[0]}: quote ${usd(c.mid*(1+b.m/100))}`;
+  const gap = m - b.m;
+  const hh = L.hh === 1 ? "Headhaul lane: capacity is tight leaving the origin, so hold price." : L.hh === -1 ? "Backhaul lane: carriers want to get home, so push the buy rate down before cutting margin." : "Balanced lane.";
+  let a = Math.abs(gap) < 1.5 ? `<strong>This margin is close to the best expected profit.</strong> ` :
+          gap > 0 ? `<strong>${m}% is ${gap.toFixed(1)} points above the best margin.</strong> You'd win ${Math.round(p*100)}% of these loads; at ${b.m}% you'd win ${Math.round(win(b.m,L,st.lead,st.mkt)*100)}% and make ${usd(b.ev - ev)} more per quote on average. ` :
+          `<strong>${m}% is ${(-gap).toFixed(1)} points below the best margin.</strong> You'd win more loads but give away ${usd(b.ev - ev)} per quote on average. Worth it only for a customer whose volume you're trying to grow. `;
+  a += hh + (L.vol >= .12 ? " Volatility is high: give this quote a 2-hour expiry." : "");
+  $("advice").innerHTML = a;
+  chart(L, c.mid, m);
+  board();
+}
+
+function board(){
+  const tb = $("tbl").querySelector("tbody"); tb.innerHTML = "";
+  LANES.forEach((L, i) => {
+    const eq = L.eq || st.eq, c = cost(L, eq, st.lead, st.mkt), b = best(L, st.lead, st.mkt, c.mid);
+    const call = L.hh === 1 ? '<span class="badge warn">Hold</span>' : L.hh === -1 ? '<span class="badge ok">Push buy</span>' : '<span class="badge info">Standard</span>';
+    const tr = document.createElement("tr"); tr.className = "click" + (i === st.lane ? " sel" : "");
+    tr.innerHTML = `<td>${L.o} → ${L.d}</td><td>${L.mi.toLocaleString()}</td><td>${EQ[eq].name}</td><td>${usd(c.mid)}</td><td class="${L.trend>=0?'neg':'pos'}">${L.trend>0?'+':''}${L.trend.toFixed(1)}%</td><td>${L.vol>=.12?'<span class="badge warn">High</span>':Math.round(L.vol*100)+'%'}</td><td><strong>${usd(c.mid*(1+b.m/100))}</strong></td><td>${b.m}%</td><td>${call}</td>`;
+    tr.onclick = () => { st.lane = i; if (L.eq){ st.eq = L.eq; setSeg("equip", L.eq); } $("lane").value = i; $("margin").value = b.m; render(); document.getElementById("builder").scrollIntoView({behavior:"smooth"}); };
+    tb.appendChild(tr);
+  });
+}
+
+LANES.forEach((L,i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${L.o} → ${L.d} · ${L.mi.toLocaleString()} mi`; $("lane").appendChild(o); });
+$("lane").onchange = e => { st.lane = +e.target.value; const L = LANES[st.lane]; if (L.eq){ st.eq = L.eq; setSeg("equip", L.eq); } render(); };
+seg("equip","eq"); seg("lead","lead"); seg("mkt","mkt");
+["margin","diesel","stops","assist","haz"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

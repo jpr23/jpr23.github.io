@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CRM Data Audit · Juan Pablo Ramírez</title>
+  <meta name="description" content="A CRM hygiene audit on a sample Salesforce export, with safe fixes, a Tier 1 request queue, and the recurring issues that deserve a systemic fix." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/s/s.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="https://jpr23.github.io">Portfolio</a>
+  <span class="nav-logo">Juan Pablo Ramírez</span>
+  <div class="nav-jump"><a href="#audit">Audit</a><a href="#queue">Queue</a><a href="#patterns">Patterns</a></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="ws-tag">Work sample · Prepared for Andela</span>
+    <p class="hero-label">Revenue Operations Specialist</p>
+    <h1>Clean CRM data<br><em>is a queue, not a project.</em></h1>
+    <p class="hero-sub">An audit of a sample Salesforce opportunity export: duplicate accounts, missing fields, stale close dates, stage and probability that disagree. Safe fixes apply in one click; the rest becomes a short list for the right owner. Then the Tier 1 request queue, and the patterns worth fixing at the source.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built by</span><span class="meta-value">Juan Pablo Ramírez</span></div>
+      <div class="meta-item"><span class="meta-label">Data</span><span class="meta-value">Synthetic export, 32 opportunities</span></div>
+      <div class="meta-item"><span class="meta-label">Checks</span><span class="meta-value">8 data rules · SLA triage</span></div>
+      <div class="meta-item"><span class="meta-label">Date</span><span class="meta-value">December 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="case-index">
+  <div class="case-index-inner">
+    <a href="#audit"><span class="ci-num">01 · Audit</span><span class="ci-name">Data hygiene run</span><span class="ci-stat" id="ci1"></span></a>
+    <a href="#queue"><span class="ci-num">02 · Queue</span><span class="ci-name">Tier 1 requests</span><span class="ci-stat" id="ci2"></span></a>
+    <a href="#patterns"><span class="ci-num">03 · Patterns</span><span class="ci-name">Fix it at the source</span><span class="ci-stat">From recurring issues</span></a>
+  </div>
+</div>
+
+<main class="main">
+
+<section id="audit">
+  <p class="section-label">01 · Data hygiene audit</p>
+  <h2 class="section-title">Thirty-two opportunities.<br><em>How many can we trust?</em></h2>
+  <p class="section-intro">Eight rules run against the export. Each issue is marked <strong>safe to fix</strong> (a rule decides the right value, like standardizing a region or matching probability to stage) or <strong>needs an owner</strong> (a person has to decide, like merging duplicates or moving a close date).</p>
+  <div class="stack">
+    <div class="results r4">
+      <div class="cell"><div class="cell-label">Opportunities</div><div class="cell-value" id="kRec"></div><div class="cell-note">in the export</div></div>
+      <div class="cell hl"><div class="cell-label">Clean records</div><div class="cell-value" id="kClean"></div><div class="cell-note" id="kCleanN"></div></div>
+      <div class="cell"><div class="cell-label">Safe to fix</div><div class="cell-value" id="kSafe"></div><div class="cell-note">rule decides the value</div></div>
+      <div class="cell"><div class="cell-label">Needs an owner</div><div class="cell-value warn" id="kOwn"></div><div class="cell-note">a person decides</div></div>
+    </div>
+    <div class="card">
+      <p class="sub-label">Issues by rule</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="controls">
+      <div class="control"><span class="input-label">View</span><div class="seg" id="view"><button data-v="issues" class="on">Records with issues</button><button data-v="all">All records</button></div></div>
+      <div class="control"><span class="input-label">Safe fixes</span><div class="seg" id="fix"><button data-v="0" class="on">Before</button><button data-v="1">After</button></div></div>
+    </div>
+    <div class="tbl-wrap"><table id="tbl"><thead><tr><th>Account / opportunity</th><th>Owner</th><th>Region</th><th>Industry</th><th>Stage</th><th>Prob.</th><th>Amount</th><th>Close date</th><th>Issues</th></tr></thead><tbody></tbody></table></div>
+    <p class="formula">Orange cells break a rule; green cells were changed by a safe fix. Audit date: December 1, 2026. Duplicates match on the account's web domain or on the name with "Inc.", "LLC" and "S.A. de C.V." removed.</p>
+  </div>
+</section>
+
+<section id="queue">
+  <p class="section-label">02 · Tier 1 request queue</p>
+  <h2 class="section-title">First line of defense:<br><em>what gets solved now, what goes up.</em></h2>
+  <p class="section-intro">Priority comes from <strong>revenue at stake and how many people are blocked</strong>, not from who asked loudest. Anything that changes how the system works for everyone (new objects, permissions, routing rules) gets documented and escalated, even when I could click it myself.</p>
+  <div class="tbl-wrap"><table id="q"><thead><tr><th>Request</th><th>From</th><th>Blocked</th><th>Revenue at stake</th><th>Age</th><th>Priority</th><th>SLA</th><th>Route</th></tr></thead><tbody></tbody></table></div>
+  <p class="formula">Priority score = <code>revenue impact (0 to 3) × 2 + people blocked (capped at 3) + 1 if older than a day</code>. P1 at 7+, SLA 4 hours; P2 at 4 to 6, 1 business day; P3 below 4, 3 business days.</p>
+</section>
+
+<section id="patterns">
+  <p class="section-label">03 · Patterns</p>
+  <h2 class="section-title">If the same ticket comes back,<br><em>the fix is upstream.</em></h2>
+  <div class="card"><ol class="steps" id="pat"></ol></div>
+</section>
+
+<section>
+  <p class="section-label">Where this comes from</p>
+  <h2 class="section-title">I've kept records straight<br><em>at volume.</em></h2>
+  <div class="card proof">
+    <div><b>Ningbo Market Union Group</b><span>Ran supplier records, RFQs, POs and follow-ups in Ariba: hundreds of RFQs a month across about 30 suppliers, for 80+ customer accounts. Used Excel (XLOOKUP, COUNTIFS, pivot tables) to compare quotes and track shipments.</span></div>
+    <div><b>Boom Bite</b><span>Check every retail order against the account's request or PO (SKUs, quantities, pricing) before shipping, and report units by flavor and client so the accountant's books reconcile.</span></div>
+    <div><b>Tools</b><span>Salesforce and HubSpot as a user. I build my own workflows in Make, Zapier and Claude to automate repetitive data work.</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">What I'd learn first: Salesforce administration, like building fields and custom objects. I've used Salesforce, not administered it. All records here are fictitious.</p>
+</section>
+
+<section>
+  <p class="section-label">First 30 days</p>
+  <h2 class="section-title">What I'd do<br><em>at Andela.</em></h2>
+  <div class="card">
+    <ol class="steps">
+      <li><span><strong>Week 1:</strong> learn the GTM stack and the ticket queue; shadow the team and write down the 10 most common requests.</span></li>
+      <li><span><strong>Week 2:</strong> own Tier 1 tickets inside SLA, and run a first data audit like this one on the real pipeline.</span></li>
+      <li><span><strong>Weeks 3 to 4:</strong> clear the safe fixes, hand owner lists to managers, and bring two recurring issues with a proposed upstream fix.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="cta">
+  <div><strong>Juan Pablo Ramírez</strong>Mexico City · Spanish and English · jprc007@gmail.com</div>
+  <a href="mailto:jprc007@gmail.com?subject=Revenue%20Operations%20Specialist">Email me</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  <span class="logo">Juan Pablo Ramírez</span>
+  <span class="copy"><a href="https://jpr23.github.io">jpr23.github.io</a> · <a href="https://linkedin.com/in/juan--pablo--ramirez" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+<script>
+// Fictitious Salesforce export: account, web, opportunity, owner, region, industry, stage, probability, amount (USD), close date, last activity
+const TODAY = new Date("2026-12-01");
+const ACTIVE = ["A. Torres","M. Okafor","L. Chen","S. Patel","R. Gómez","J. Silva"];
+const R = [
+  ["Northwind Health Inc.","northwindhealth.com","Data platform team, 4 engineers","A. Torres","North America","Healthcare","Negotiation",75,240000,"2026-12-18","2026-11-27"],
+  ["Northwind Health","northwindhealth.com","ML pilot, 2 engineers","M. Okafor","North America","Healthcare","Proposal",50,96000,"2027-01-15","2026-11-20"],
+  ["Lumen Retail Group","lumenretail.com","E-commerce rebuild","L. Chen","US","Retail","Qualification",20,180000,"2026-11-10","2026-09-30"],
+  ["Altavista Pagos S.A. de C.V.","altavistapagos.mx","Mobile app squad","R. Gómez","México","Fintech","Proposal",60,150000,"2027-01-30","2026-11-25"],
+  ["Altavista Pagos","altavistapagos.mx","QA automation","J. Silva","MX","Fintech","Prospecting",10,45000,"2027-02-20","2026-11-28"],
+  ["Kestrel Logistics LLC","kestrellogistics.com","Routing engine, 3 engineers","S. Patel","North America","","Negotiation",75,210000,"2026-12-12","2026-11-29"],
+  ["Orion Media","orionmedia.co.uk","Streaming backend","P. Novak","EMEA","Media","Proposal",50,130000,"2026-12-20","2026-11-03"],
+  ["Bluefin Insurance","bluefin.com","Claims portal","A. Torres","North America","Insurance","Closed Won",100,320000,"2026-11-15","2026-11-15"],
+  ["Sabana Foods","sabanafoods.co","Data engineering, 2 engineers","R. Gómez","latam","CPG","Qualification",20,0,"2027-01-10","2026-11-18"],
+  ["Helix Bio","helixbio.com","Bioinformatics pipeline","M. Okafor","North America","Biotech","Proposal",25,88000,"2026-12-30","2026-11-24"],
+  ["Pinecrest Bank","pinecrestbank.com","Core banking integration","L. Chen","North America","Banking","Negotiation",75,0,"2026-12-22","2026-11-26"],
+  ["Tidal Energy","tidalenergy.io","IoT telemetry","S. Patel","EMEA","Energy","Prospecting",10,60000,"2027-03-01","2026-08-14"],
+  ["Cobalt Games","cobaltgames.com","Unity team, 5 engineers","J. Silva","North America","Gaming","Proposal",50,275000,"2026-11-20","2026-10-02"],
+  ["Mercado Verde","mercadoverde.mx","Marketplace search","R. Gómez","LATAM","E-commerce","Negotiation",75,140000,"2026-12-28","2026-11-30"],
+  ["Quantum Freight","quantumfreight.com","TMS integration","","North America","Logistics","Qualification",20,70000,"2027-01-22","2026-11-12"],
+  ["Ridgeway Schools","ridgewayschools.org","LMS migration","A. Torres","USA","Education","Proposal",50,55000,"2027-01-08","2026-11-21"],
+  ["Nova Telecom","novatel.com.br","Billing system","L. Chen","LATAM","Telecom","Closed Lost",0,190000,"2026-10-30","2026-10-30"],
+  ["Granite Capital","granitecap.com","Risk models, 2 engineers","M. Okafor","North America","Finance","Negotiation",90,160000,"2026-12-15","2026-11-28"],
+  ["Sabana Foods S.A. de C.V.","sabanafoods.co","Analytics dashboarding","J. Silva","LATAM","CPG","Prospecting",10,40000,"2027-02-15","2026-11-01"],
+  ["Ember Health","emberhealth.com","Patient app","S. Patel","North America","Healthcare","Qualification",20,110000,"2027-01-25","2026-09-20"],
+  ["Atlas Robotics","atlasrobotics.ai","Computer vision, 3 engineers","A. Torres","North America","Robotics","Proposal",50,230000,"2027-01-12","2026-11-26"],
+  ["Lumen Retail Group","lumenretail.com","Loyalty program","P. Novak","North America","Retail","Prospecting",10,65000,"2027-02-28","2026-11-05"],
+  ["Fjord Analytics","fjordanalytics.no","Data warehouse","M. Okafor","EMEA","Software","Closed Won",100,145000,"2026-11-25","2026-11-25"],
+  ["Sol Payments","solpayments.com","Fraud detection","R. Gómez","LATAM","Fintech","Negotiation",75,185000,"2026-11-28","2026-11-19"],
+  ["Harbor Freight Tech","harborfreighttech.com","Warehouse app","L. Chen","North America","","Prospecting",10,50000,"2027-03-10","2026-11-22"],
+  ["Copper Media","coppermedia.com","Ad tech backend","J. Silva","North America","Media","Proposal",50,120000,"2027-01-18","2026-11-27"],
+  ["Andes Mining","andesmining.cl","Fleet analytics","S. Patel","Latin America","Mining","Qualification",20,90000,"2027-01-30","2026-11-16"],
+  ["Willow Care","willowcare.com","Scheduling platform","A. Torres","North America","Healthcare","Proposal",50,98000,"2027-01-05","2026-11-29"],
+  ["Peak Outdoor","peakoutdoor.com","Shopify plus, 2 engineers","M. Okafor","North America","Retail","Qualification",20,72000,"2027-02-02","2026-11-23"],
+  ["Kestrel Logistics","kestrellogistics.com","Driver app","L. Chen","North America","Logistics","Prospecting",10,58000,"2027-02-12","2026-11-10"],
+  ["Vela Travel","velatravel.com","Booking engine","R. Gómez","N. America","Travel","Proposal",50,160000,"2027-01-20","2026-11-28"],
+  ["Iris Security","irissec.com","SOC tooling","J. Silva","North America","Security","Negotiation",75,205000,"2027-01-08","2026-11-30"]
+].map((r, i) => ({id:i, acct:r[0], web:r[1], opp:r[2], owner:r[3], region:r[4], ind:r[5], stage:r[6], prob:r[7], amt:r[8], close:r[9], last:r[10]}));
+const STAGEP = {"Prospecting":10,"Qualification":20,"Proposal":50,"Negotiation":75,"Closed Won":100,"Closed Lost":0};
+const REGION = {"US":"North America","USA":"North America","N. America":"North America","MX":"LATAM","México":"LATAM","Mexico":"LATAM","latam":"LATAM","Latin America":"LATAM"};
+const VALID = ["North America","LATAM","EMEA"];
+const norm = s => s.toLowerCase().replace(/s\.a\. de c\.v\.|\binc\.?|\bllc\b|[.,]/g, "").trim();
+const days = d => Math.round((TODAY - new Date(d)) / 864e5);
+const open = r => !r.stage.startsWith("Closed");
+const RULES = [
+  {k:"dup", name:"Duplicate account", safe:false, test:(r, all) => all.some(o => o.id !== r.id && (o.web === r.web || norm(o.acct) === norm(r.acct)) && o.acct !== r.acct), cells:["acct"], fix:null},
+  {k:"region", name:"Region not standard", safe:true, test:r => !VALID.includes(r.region), cells:["region"], fix:r => ({region: REGION[r.region] || r.region})},
+  {k:"prob", name:"Probability ≠ stage", safe:true, test:r => r.prob !== STAGEP[r.stage], cells:["prob"], fix:r => ({prob: STAGEP[r.stage]})},
+  {k:"ind", name:"Missing industry", safe:false, test:r => !r.ind, cells:["ind"], fix:null},
+  {k:"owner", name:"No or inactive owner", safe:false, test:r => !ACTIVE.includes(r.owner), cells:["owner"], fix:null},
+  {k:"past", name:"Open, close date passed", safe:false, test:r => open(r) && days(r.close) > 0, cells:["close"], fix:null},
+  {k:"zero", name:"$0 amount past qualification", safe:false, test:r => open(r) && r.amt === 0 && STAGEP[r.stage] >= 20, cells:["amt"], fix:null},
+  {k:"stale", name:"Open, no activity 45+ days", safe:false, test:r => open(r) && days(r.last) > 45, cells:["stage"], fix:null}
+];
+const $ = id => document.getElementById(id);
+const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+const st = {view:"issues", fix:"0"};
+
+function audit(){
+  return R.map(r => {
+    const hits = RULES.filter(x => x.test(r, R));
+    let fixed = {...r}, changed = [];
+    if (st.fix === "1") hits.filter(x => x.safe).forEach(x => { const f = x.fix(r); Object.assign(fixed, f); changed.push(...Object.keys(f)); });
+    const remaining = st.fix === "1" ? hits.filter(x => !x.safe) : hits;
+    return {r: fixed, hits, remaining, changed};
+  });
+}
+
+function render(){
+  const res = audit();
+  const issueCount = k => res.filter(x => x.hits.some(h => h.k === k)).length;
+  const clean = res.filter(x => x.remaining.length === 0).length;
+  let safe = 0, own = 0; res.forEach(x => x.hits.forEach(h => h.safe ? safe++ : own++));
+  $("kRec").textContent = R.length;
+  $("kClean").textContent = clean; $("kCleanN").textContent = `${Math.round(clean / R.length * 100)}% ${st.fix === "1" ? "after safe fixes" : "before fixes"}`;
+  $("kSafe").textContent = safe; $("kOwn").textContent = own;
+  $("ci1").textContent = `${R.length - res.filter(x => x.hits.length === 0).length} of ${R.length} records have an issue`;
+  const mx = Math.max(...RULES.map(x => issueCount(x.k)));
+  $("bars").innerHTML = RULES.map(x => { const n = issueCount(x.k); return `<div class="bar-row" style="grid-template-columns:190px minmax(0,1fr) 120px"><span>${x.name}</span><div class="bar-track"><div class="bar-fill${x.safe ? '' : ' over'}" style="width:${n / mx * 100}%"></div></div><span class="bar-val"><strong>${n}</strong> · ${x.safe ? "safe to fix" : "needs owner"}</span></div>`; }).join("");
+  const tb = $("tbl").querySelector("tbody"); tb.innerHTML = "";
+  res.filter(x => st.view === "all" || x.hits.length).forEach(x => {
+    const bad = new Set(x.remaining.flatMap(h => h.cells)), ch = new Set(x.changed);
+    const c = (k, v) => `<td class="${ch.has(k) ? 'diff' : bad.has(k) ? 'bad' : ''}">${v}</td>`;
+    const cls = k => ch.has(k) ? "diff" : bad.has(k) ? "bad" : "";
+    const r = x.r;
+    tb.insertAdjacentHTML("beforeend", `<tr><td class="${cls("acct")}" style="white-space:normal;min-width:170px"><span style="font-weight:500">${r.acct}</span><br><span class="muted" style="font-size:11px">${r.opp}</span></td>${c("owner", r.owner || "(blank)")}${c("region", r.region)}${c("ind", r.ind || "(blank)")}${c("stage", r.stage)}${c("prob", r.prob + "%")}${c("amt", usd(r.amt))}${c("close", r.close)}<td style="text-align:left;white-space:normal;min-width:120px;font-size:11.5px">${x.remaining.map(h => h.name).join("; ") || '<span class="badge ok">Clean</span>'}</td></tr>`);
+  });
+  patterns(res);
+}
+
+// Tier 1 queue
+const Q = [
+  {t:"Can't see pipeline report after team move", from:"Sales, LATAM", blocked:4, rev:2, age:30, kind:"access"},
+  {t:"Merge duplicate accounts: Northwind Health", from:"Account Mgmt", blocked:2, rev:3, age:6, kind:"data"},
+  {t:"Reassign 14 opps from departed rep P. Novak", from:"Sales Ops", blocked:1, rev:3, age:20, kind:"data"},
+  {t:"New custom object for partner referrals", from:"Partnerships", blocked:3, rev:1, age:50, kind:"config"},
+  {t:"Dashboard shows wrong quarter totals", from:"Finance", blocked:6, rev:2, age:3, kind:"report"},
+  {t:"Add 'Region' picklist value: APAC", from:"Marketing", blocked:1, rev:0, age:70, kind:"config"},
+  {t:"Gong calls not syncing to opportunities", from:"Sales, NA", blocked:8, rev:1, age:12, kind:"integration"},
+  {t:"Fix close date on Cobalt Games opp", from:"Sales, NA", blocked:1, rev:2, age:2, kind:"data"},
+  {t:"Change lead routing for inbound EMEA", from:"Demand Gen", blocked:2, rev:2, age:40, kind:"config"},
+  {t:"Password reset and MFA for new hire", from:"Customer Success", blocked:1, rev:0, age:1, kind:"access"}
+];
+function queue(){
+  const rows = Q.map(q => {
+    const sc = q.rev * 2 + Math.min(3, q.blocked) + (q.age > 24 ? 1 : 0);
+    const p = sc >= 7 ? 1 : sc >= 4 ? 2 : 3, sla = [0, 4, 24, 72][p];
+    const route = q.kind === "config" ? '<span class="badge warn">Escalate · config change</span>' : q.kind === "integration" ? '<span class="badge warn">Escalate · systems</span>' : '<span class="badge ok">Tier 1 · resolve</span>';
+    return {...q, sc, p, sla, route, breach: q.age > sla};
+  }).sort((a, b) => a.p - b.p || b.sc - a.sc);
+  const tb = $("q").querySelector("tbody"); tb.innerHTML = "";
+  rows.forEach(q => tb.insertAdjacentHTML("beforeend", `<tr><td style="white-space:normal;min-width:220px">${q.t}</td><td>${q.from}</td><td>${q.blocked}</td><td>${["None","Low","Medium","High"][q.rev]}</td><td>${q.age < 24 ? q.age + " h" : Math.round(q.age / 24) + " d"}</td><td><span class="pill ${q.p === 1 ? 'r' : q.p === 2 ? 'y' : 'g'}">P${q.p}</span></td><td>${q.breach ? '<span class="badge warn">Breached</span>' : '<span class="badge info">' + (q.sla - q.age) + ' h left</span>'}</td><td>${q.route}</td></tr>`));
+  const br = rows.filter(q => q.breach).length;
+  $("ci2").textContent = `${rows.filter(q => q.p === 1).length} P1 · ${br} past SLA`;
+}
+
+function patterns(res){
+  const n = k => res.filter(x => x.hits.some(h => h.k === k)).length;
+  $("pat").innerHTML = [
+    `<li><span><strong>Region is free text (${n("region")} records).</strong> Make it a picklist with three values and a validation rule; this issue disappears instead of coming back every week.</span></li>`,
+    `<li><span><strong>Probability typed by hand (${n("prob")} records).</strong> Let stage set probability automatically and keep forecast overrides in a separate field.</span></li>`,
+    `<li><span><strong>Duplicate accounts (${n("dup")} records).</strong> Turn on a duplicate rule on web domain at account creation, then merge the existing ones with the account owners.</span></li>`,
+    `<li><span><strong>Open deals past close date (${n("past")}) and stale (${n("stale")}).</strong> A Monday report to each owner with their list, and a pipeline review rule: no close date in the past on an open deal.</span></li>`,
+    `<li><span><strong>Departed rep still owns deals (${n("owner")} records).</strong> An offboarding checklist step: reassign open opportunities the day access is removed.</span></li>`
+  ].join("");
+}
+
+function seg(id, key){ $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); st[key] = b.dataset.v; render(); }); }
+seg("view", "view"); seg("fix", "fix");
+render(); queue();
+</script>
+</body>
+</html>

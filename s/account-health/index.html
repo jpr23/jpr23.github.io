@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Shipper Account Health · Juan Pablo Ramírez</title>
+  <meta name="description" content="An account health scorecard for shippers on a freight platform: volume, service, adoption, support and sentiment, with the play for each account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/s/s.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="https://jpr23.github.io">Portfolio</a>
+  <span class="nav-logo">Juan Pablo Ramírez</span>
+  <div class="nav-jump"><a href="#portfolio">Portfolio</a><a href="#account">Account</a><a href="#playbook">Playbook</a></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="ws-tag">Work sample · Prepared for Loadsmart</span>
+    <p class="hero-label">Customer Success Manager · Mexico</p>
+    <h1>See which shippers are drifting<br><em>before the volume drops.</em></h1>
+    <p class="hero-sub">A health scorecard for a book of shipper accounts: freight volume, on-time service, platform adoption, open support issues and sentiment, weighted into one score. Each account gets a reason and a next step, not just a color.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built by</span><span class="meta-value">Juan Pablo Ramírez</span></div>
+      <div class="meta-item"><span class="meta-label">Data</span><span class="meta-value">12 synthetic shipper accounts</span></div>
+      <div class="meta-item"><span class="meta-label">Signals</span><span class="meta-value">Volume · Service · Adoption · Support · Sentiment</span></div>
+      <div class="meta-item"><span class="meta-label">Date</span><span class="meta-value">December 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="case-index">
+  <div class="case-index-inner">
+    <a href="#portfolio"><span class="ci-num">01 · Portfolio</span><span class="ci-name">Book of accounts</span><span class="ci-stat" id="ci1"></span></a>
+    <a href="#account"><span class="ci-num">02 · Account</span><span class="ci-name">Why, and what to do</span><span class="ci-stat" id="ci2"></span></a>
+    <a href="#playbook"><span class="ci-num">03 · Playbook</span><span class="ci-name">Cadence by tier</span><span class="ci-stat">Healthy · Watch · At risk</span></a>
+  </div>
+</div>
+
+<main class="main">
+
+<section id="portfolio">
+  <p class="section-label">01 · Portfolio health</p>
+  <h2 class="section-title">Twelve shippers.<br><em>Where do I spend this week?</em></h2>
+  <p class="section-intro">Each signal is scored 0 to 100 and weighted. The weights are a starting point that a team should argue about: <strong>move them and watch the ranking change.</strong> Volume trend compares the last 30 days of loads against the 90-day monthly average, because a shipper usually moves freight away before it says anything.</p>
+
+  <div class="stack">
+    <div class="card">
+      <p class="sub-label">Weights</p>
+      <div class="grid g4" id="weights" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+    </div>
+    <div class="results r4">
+      <div class="cell"><div class="cell-label">Monthly spend in book</div><div class="cell-value" id="kSpend"></div><div class="cell-note">12 accounts</div></div>
+      <div class="cell hl"><div class="cell-label">Spend at risk</div><div class="cell-value" id="kRisk"></div><div class="cell-note" id="kRiskN"></div></div>
+      <div class="cell"><div class="cell-label">On watch</div><div class="cell-value" id="kWatch"></div><div class="cell-note" id="kWatchN"></div></div>
+      <div class="cell"><div class="cell-label">Renewals in 90 days, not healthy</div><div class="cell-value warn" id="kRen"></div><div class="cell-note" id="kRenN"></div></div>
+    </div>
+    <div class="tbl-wrap"><table id="tbl"><thead><tr><th>Account</th><th>Spend / mo</th><th>Loads 30d vs avg</th><th>On time</th><th>Self-sched.</th><th>Renewal</th><th>Score</th><th>Main driver</th></tr></thead><tbody></tbody></table></div>
+    <p class="formula">Click an account to open it below. On time = average of on-time pickup and on-time delivery. Self-scheduled = share of dock appointments the shipper books on the platform without calling.</p>
+  </div>
+</section>
+
+<section id="account">
+  <p class="section-label">02 · Account view</p>
+  <h2 class="section-title" id="aTitle"></h2>
+  <p class="section-intro" id="aIntro"></p>
+  <div class="two">
+    <div class="card">
+      <p class="sub-label">Score by signal</p>
+      <div class="bars" id="aBars"></div>
+      <div class="insight" id="aPlay" style="margin-top:22px"></div>
+    </div>
+    <div class="card">
+      <p class="sub-label">QBR one-pager, draft</p>
+      <div id="qbr" style="font-size:13px;line-height:1.75"></div>
+    </div>
+  </div>
+</section>
+
+<section id="playbook">
+  <p class="section-label">03 · Playbook</p>
+  <h2 class="section-title">Same score,<br><em>different rhythm.</em></h2>
+  <div class="grid g3">
+    <div class="card"><p class="sub-label"><span class="pill g">Healthy</span> 70+</p><ol class="steps"><li><span>Monthly check-in, quarterly business review.</span></li><li><span>Look for the next lane or site to add: healthy accounts are where expansion comes from.</span></li><li><span>Ask for a reference or a case study.</span></li></ol></div>
+    <div class="card"><p class="sub-label"><span class="pill y">Watch</span> 50 to 69</p><ol class="steps"><li><span>Bi-weekly touch with the day-to-day contact.</span></li><li><span>Fix the main driver within 30 days and show it in numbers.</span></li><li><span>If renewal is within 90 days, bring in the account executive now, not at the deadline.</span></li></ol></div>
+    <div class="card"><p class="sub-label"><span class="pill r">At risk</span> under 50</p><ol class="steps"><li><span>Call this week and ask what changed. Go in person if the account is worth it.</span></li><li><span>Written recovery plan with dates, shared with the customer.</span></li><li><span>Weekly internal review until the score is back above 50.</span></li></ol></div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Where this comes from</p>
+  <h2 class="section-title">I've kept accounts buying<br><em>when they started to go quiet.</em></h2>
+  <div class="card proof">
+    <div><b>Ningbo Market Union Group</b><span>Actively managed 80+ B2B accounts from Shanghai, including Liverpool and Coppel, which sent me their sourcing plans twice a year and reordered about every quarter. No account stopped buying while I owned it.</span></div>
+    <div><b>A quiet account, recovered</b><span>After a first order, Walmart went quiet for two months despite new proposals. I met the buyer in person on a Mexico trip, learned the product wasn't selling, brought in a new supplier with a better product, sent samples, and they placed two more orders. An at-risk account was kept with better payment terms on its next order.</span></div>
+    <div><b>Boom Bite</b><span>The snack brand I co-founded: 10+ retail accounts, all reordering about monthly. I track sales and inventory by store and adjust what each one gets.</span></div>
+    <div><b>Freight</b><span>China to Mexico FCL with forwarders and customs brokers, and monthly Monterrey to Texas shipments. I know what a shipper is upset about when a load is late.</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">I haven't worked in a SaaS customer success team yet; this is how I'd run a book of shipper accounts. All accounts and numbers here are fictitious.</p>
+</section>
+
+<section>
+  <p class="section-label">First 30 days</p>
+  <h2 class="section-title">What I'd do<br><em>at Loadsmart.</em></h2>
+  <div class="card">
+    <ol class="steps">
+      <li><span><strong>Week 1:</strong> learn the platform the way a shipper uses it, and read the last 90 days of tickets and notes for my book.</span></li>
+      <li><span><strong>Week 2:</strong> meet every account in my book, starting with renewals inside 90 days, and agree on the signals the team already trusts.</span></li>
+      <li><span><strong>Weeks 3 to 4:</strong> a first health view of the book, a recovery plan for each at-risk account, and one expansion idea for each healthy one.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="cta">
+  <div><strong>Juan Pablo Ramírez</strong>Mexico City · Spanish and English · jprc007@gmail.com</div>
+  <a href="mailto:jprc007@gmail.com?subject=Customer%20Success%20Manager%2C%20Mexico">Email me</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  <span class="logo">Juan Pablo Ramírez</span>
+  <span class="copy"><a href="https://jpr23.github.io">jpr23.github.io</a> · <a href="https://linkedin.com/in/juan--pablo--ramirez" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+<script>
+// Fictitious accounts. spend = monthly USD; l30 = loads last 30 days; l90 = monthly average over 90 days; otp/otd = on-time %; adopt = % appointments self-scheduled; aged = tickets open > 7 days; nps = last survey 0-10; ren = days to renewal; exec = days since last executive contact
+const A = [
+  {n:"Alimentos del Bajío", ind:"CPG · MX", spend:186000, l30:142, l90:150, otp:96, otd:94, adopt:72, aged:0, nps:9, ren:210, exec:30},
+  {n:"Ferretera Norte", ind:"Industrial · MX", spend:74000, l30:38, l90:61, otp:91, otd:88, adopt:35, aged:2, nps:6, ren:75, exec:120},
+  {n:"Pacific Home Goods", ind:"Retail · US", spend:241000, l30:210, l90:198, otp:97, otd:95, adopt:81, aged:0, nps:8, ren:300, exec:45},
+  {n:"Grupo Textil Sierra", ind:"Apparel · Cross-border", spend:58000, l30:44, l90:47, otp:89, otd:86, adopt:22, aged:1, nps:7, ren:60, exec:150},
+  {n:"Cervecería Valle", ind:"Beverage · MX", spend:132000, l30:118, l90:112, otp:95, otd:93, adopt:64, aged:0, nps:8, ren:180, exec:60},
+  {n:"Lone Star Building Supply", ind:"Industrial · US", spend:97000, l30:61, l90:92, otp:93, otd:91, adopt:48, aged:3, nps:5, ren:45, exec:200},
+  {n:"Dulces Laguna", ind:"Confectionery · Cross-border", spend:45000, l30:52, l90:40, otp:97, otd:96, adopt:70, aged:0, nps:9, ren:240, exec:20},
+  {n:"Medix Supply", ind:"Healthcare · US", spend:160000, l30:99, l90:101, otp:98, otd:97, adopt:85, aged:1, nps:8, ren:120, exec:90},
+  {n:"Autopartes Regio", ind:"Automotive · MX", spend:210000, l30:165, l90:182, otp:92, otd:90, adopt:55, aged:1, nps:7, ren:85, exec:75},
+  {n:"Verde Fresh Produce", ind:"Produce · Cross-border", spend:118000, l30:70, l90:96, otp:88, otd:84, adopt:40, aged:2, nps:6, ren:150, exec:110},
+  {n:"Summit Paper Co.", ind:"Packaging · US", spend:66000, l30:57, l90:55, otp:96, otd:95, adopt:77, aged:0, nps:9, ren:330, exec:35},
+  {n:"Electro Hogar MX", ind:"Electronics retail · MX", spend:89000, l30:80, l90:79, otp:94, otd:92, adopt:30, aged:0, nps:7, ren:200, exec:60}
+];
+const SIG = [
+  {k:"vol", name:"Volume", w:30}, {k:"svc", name:"Service", w:25}, {k:"adp", name:"Adoption", w:20}, {k:"sup", name:"Support", w:10}, {k:"sen", name:"Sentiment", w:15}
+];
+const PLAY = {
+  vol: "Volume review. Call the logistics lead this week and ask what changed: a new carrier, a lost customer, or seasonality. Bring lane-by-lane cost and service against what they get elsewhere. If the account is big enough, go in person; that's how I turned around a quiet account at Ningbo.",
+  svc: "Service recovery. Own the late loads with the root cause by lane and carrier before the customer brings it up, agree on one fix, and check it in 30 days.",
+  adp: "Adoption session. A 30-minute training for the dock team on self-scheduling, starting with one site as a pilot; every call they stop making is time back for them.",
+  sup: "Clear the aged tickets this week: one owner on our side and an update to the customer every 48 hours until closed.",
+  sen: "Executive touchpoint. Too long since anyone above the day-to-day contact heard from us: set a QBR with their director and bring results and next quarter's goals."
+};
+const $ = id => document.getElementById(id);
+const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+const clamp = v => Math.max(0, Math.min(100, v));
+let sel = 1;
+
+function sigs(a){
+  return {
+    vol: clamp((a.l30 / a.l90 - 0.6) / 0.6 * 100),
+    svc: clamp(((a.otp + a.otd) / 2 - 85) / 13 * 100),
+    adp: clamp(a.adopt / 80 * 100),
+    sup: clamp(100 - a.aged * 30),
+    sen: clamp((a.nps - 4) / 6 * 100 - (a.exec > 90 ? 25 : 0))
+  };
+}
+function score(a){
+  const s = sigs(a), tw = SIG.reduce((t, x) => t + x.w, 0) || 1;
+  return SIG.reduce((t, x) => t + s[x.k] * x.w, 0) / tw;
+}
+function driver(a){
+  const s = sigs(a);
+  return SIG.filter(x => x.w > 0).map(x => ({...x, gap: (100 - s[x.k]) * x.w})).sort((p, q) => q.gap - p.gap)[0];
+}
+const tier = v => v >= 70 ? ["g","Healthy"] : v >= 50 ? ["y","Watch"] : ["r","At risk"];
+
+function weights(){
+  $("weights").innerHTML = SIG.map((x, i) => `<div class="input-group"><label class="input-label" for="w${i}">${x.name} <output id="wo${i}">${x.w}</output></label><input type="range" id="w${i}" min="0" max="50" step="5" value="${x.w}"></div>`).join("");
+  SIG.forEach((x, i) => $("w" + i).oninput = e => { x.w = +e.target.value; $("wo" + i).textContent = x.w; render(); });
+}
+
+function render(){
+  const rows = A.map((a, i) => ({a, i, s: score(a)})).sort((p, q) => p.s - q.s);
+  const tb = $("tbl").querySelector("tbody"); tb.innerHTML = "";
+  let spend = 0, risk = 0, nRisk = 0, watch = 0, nWatch = 0, ren = 0, renNames = [];
+  rows.forEach(({a, i, s}) => {
+    const [c, t] = tier(s), d = driver(a), trend = a.l30 / a.l90 - 1;
+    spend += a.spend;
+    if (c === "r"){ risk += a.spend; nRisk++; } if (c === "y"){ watch += a.spend; nWatch++; }
+    if (c !== "g" && a.ren <= 90){ ren++; renNames.push(a.n.split(" ")[0]); }
+    const tr = document.createElement("tr"); tr.className = "click" + (i === sel ? " sel" : "");
+    tr.innerHTML = `<td><strong style="font-weight:500">${a.n}</strong><br><span class="muted" style="font-size:11px">${a.ind}</span></td><td>${usd(a.spend)}</td><td class="${trend < -0.1 ? 'neg' : trend > 0.1 ? 'pos' : ''}">${a.l30} vs ${a.l90} (${trend > 0 ? '+' : ''}${Math.round(trend * 100)}%)</td><td>${((a.otp + a.otd) / 2).toFixed(1)}%</td><td>${a.adopt}%</td><td>${a.ren <= 90 ? '<span class="badge warn">' + a.ren + ' days</span>' : a.ren + ' days'}</td><td><span class="pill ${c}">${Math.round(s)} · ${t}</span></td><td>${c === "g" ? '<span class="muted">none</span>' : d.name}</td>`;
+    tr.onclick = () => { sel = i; render(); $("account").scrollIntoView({behavior: "smooth"}); };
+    tb.appendChild(tr);
+  });
+  $("kSpend").textContent = usd(spend);
+  $("kRisk").textContent = usd(risk); $("kRiskN").textContent = `${nRisk} accounts, ${Math.round(risk / spend * 100)}% of the book`;
+  $("kWatch").textContent = usd(watch); $("kWatchN").textContent = `${nWatch} accounts`;
+  $("kRen").textContent = ren; $("kRenN").textContent = renNames.join(", ") || "none";
+  $("ci1").textContent = `${nRisk} at risk · ${usd(risk)} a month`;
+  account();
+}
+
+function account(){
+  const a = A[sel], s = sigs(a), sc = score(a), [c, t] = tier(sc), d = driver(a), trend = a.l30 / a.l90 - 1;
+  $("ci2").textContent = `${a.n}: ${Math.round(sc)}, ${t.toLowerCase()}`;
+  $("aTitle").innerHTML = `${a.n}<br><em>${Math.round(sc)} · ${t}</em>`;
+  $("aIntro").innerHTML = `${a.ind}. <strong>${usd(a.spend)}</strong> a month, ${a.l30} loads in the last 30 days against a ${a.l90}-load monthly average, renewal in <strong>${a.ren} days</strong>, last executive contact ${a.exec} days ago.`;
+  $("aBars").innerHTML = SIG.map(x => `<div class="bar-row"><span>${x.name}</span><div class="bar-track"><div class="bar-fill${s[x.k] < 50 ? ' over' : ''}" style="width:${s[x.k]}%"></div></div><span class="bar-val"><strong>${Math.round(s[x.k])}</strong> · weight ${x.w}</span></div>`).join("");
+  $("aPlay").innerHTML = c === "g" ? `<strong>Healthy.</strong> Keep the monthly rhythm and look for the next lane or site to add.` : `<strong>Main driver: ${d.name.toLowerCase()}.</strong> ${PLAY[d.k]}` + (a.ren <= 90 ? ` <strong>Renewal is in ${a.ren} days:</strong> bring the account executive in now.` : "");
+  const issues = SIG.filter(x => s[x.k] < 60).map(x => `<li>${x.name}: ${({vol: `loads down ${Math.round(-trend * 100)}% vs the 90-day average`, svc: `on time at ${((a.otp + a.otd) / 2).toFixed(1)}%`, adp: `only ${a.adopt}% of appointments self-scheduled`, sup: `${a.aged} ticket${a.aged === 1 ? '' : 's'} open more than 7 days`, sen: `last survey ${a.nps}/10, ${a.exec} days since an executive conversation`})[x.k]}.</li>`).join("") || "<li>No open issues.</li>";
+  $("qbr").innerHTML = `<p class="sub-label" style="margin-bottom:8px">Results, last 30 days</p><ul style="padding-left:18px;margin-bottom:16px"><li>${a.l30} loads, ${usd(a.spend)} in freight.</li><li>On-time pickup ${a.otp}%, on-time delivery ${a.otd}%.</li><li>${a.adopt}% of dock appointments booked on the platform.</li></ul><p class="sub-label" style="margin-bottom:8px">Issues and what we're doing</p><ul style="padding-left:18px;margin-bottom:16px">${issues}</ul><p class="sub-label" style="margin-bottom:8px">Next quarter</p><ul style="padding-left:18px"><li>${s.vol < 60 ? `Get back to ${a.l90} loads a month on the core lanes.` : `Add one new lane or site.`}</li><li>${s.svc < 60 ? `On time above 95%, reviewed lane by lane every month.` : `Keep on time above ${Math.min(98, Math.round((a.otp + a.otd) / 2))}%.`}</li><li>${s.adp < 60 ? `Self-scheduling to ${Math.min(80, a.adopt + 25)}% with a dock team training.` : `Use the platform's reporting in the monthly review.`}</li></ul>`;
+}
+
+weights(); render();
+</script>
+</body>
+</html>
