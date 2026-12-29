@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Will the cream launch on time? Juan Pablo Ramírez</title>
+<title>Will the hot sauce launch on time? Juan Pablo Ramírez</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A practice MRP for a skincare launch. Move the dates and see what to buy, how much and when.">
+<meta name="description" content="A practice MRP for a hot sauce launch. Move the dates and see what to buy, how much and when.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#F9C6D3;--blue:#1B35C4;--navy:#101C5E;--red:#F0412A;--white:#fff;--pad:clamp(20px,5vw,72px)}
+:root{--pink:#FFB733;--blue:#0B5136;--navy:#062B1D;--red:#E3301B;--white:#fff;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
 body{font-family:Rubik,Arial,sans-serif;color:var(--navy);background:var(--pink);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -42,7 +42,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 .marks span::before{content:"";display:block;width:3px;height:10px;background:var(--blue);margin:0 auto 5px}
 .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;align-items:end;border-bottom:10px solid var(--blue);margin-top:34px}
 .names{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;margin-top:12px;font-size:15px;line-height:1.25;text-align:center}
-.names b{display:block;font-weight:700}.names .bad{color:#B3200D}
+.names b{display:block;font-weight:700}.names .bad{color:#8F1405}
 .item svg{display:block;width:100%;max-width:128px;margin:0 auto -3px;overflow:visible}
 .item rect.lvl{transition:y .35s,height .35s}
 .buy{background:var(--blue);color:var(--white);padding:clamp(56px,8vw,112px) var(--pad)}
@@ -57,18 +57,13 @@ table{border-collapse:collapse;width:100%;min-width:900px;font-variant-numeric:t
 th{font-weight:500;text-align:left;padding:8px 14px 12px 0;vertical-align:bottom;line-height:1.2;font-size:16px}
 td{padding:7px 14px 7px 0;border-top:2px solid var(--pink)}
 td:first-child{font-weight:700;white-space:nowrap}
-td input{font:inherit;color:var(--blue);font-weight:500;border:0;background:#FDEBF0;border-radius:8px;padding:7px 10px;width:92px}
+td input{font:inherit;color:var(--blue);font-weight:500;border:0;background:#FFF1D6;border-radius:8px;padding:7px 10px;width:92px}
 td input[type=date]{width:178px}
-.qa{padding:clamp(56px,8vw,112px) var(--pad)}
-.qa dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px clamp(24px,5vw,80px);margin-top:48px}
-.qa dt{font-size:clamp(24px,2.7vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.08;color:var(--blue)}
-.qa dd{font-size:clamp(18px,1.6vw,22px);max-width:32em}
-.small{margin-top:64px;max-width:44em}
+.nums .small{margin-top:40px;max-width:44em}
 footer{background:var(--navy);color:var(--white);padding:36px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){
  .row,.names{gap:6px}.row.p,.names.p{--n:5!important}
  .buy li{grid-template-columns:1fr auto;gap:2px 14px}.buy li span:nth-child(2){grid-row:2}.buy li span:last-child{grid-row:1;grid-column:2}
- .qa dl{grid-template-columns:1fr;gap:10px}.qa dd{margin-bottom:26px}
  .names{font-size:12.5px}.marks{font-size:13px}.marks span{width:54px}.marks .m{font-size:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -81,8 +76,8 @@ footer{background:var(--navy);color:var(--white);padding:36px var(--pad);display
  <h1 id="h" aria-live="polite"></h1>
  <p class="why" id="why"></p>
  <p class="by">By Juan Pablo with help from Claude. It's a practice MRP and the data is made up.</p>
- <p class="ask">We want to fill <input type="number" id="cq" min="0" step="100" aria-label="Creams to fill"> creams on <input type="date" id="cd" aria-label="Cream filling date"> and <input type="number" id="sq" min="0" step="100" aria-label="Serums to fill"> serums on <input type="date" id="sd" aria-label="Serum filling date">. Today is <input type="date" id="td" aria-label="Today">.</p>
- <div class="btns"><button type="button" id="fix">Get the jars by Feb 17</button><button type="button" class="quiet" id="reset">Start over</button></div>
+ <p class="ask">We want to bottle <input type="number" id="cq" min="0" step="100" aria-label="Mango habanero bottles"> mango habanero on <input type="date" id="cd" aria-label="Mango habanero bottling date"> and <input type="number" id="sq" min="0" step="100" aria-label="Chipotle bottles"> chipotle on <input type="date" id="sd" aria-label="Chipotle bottling date">. Today is <input type="date" id="td" aria-label="Today">.</p>
+ <div class="btns"><button type="button" id="fix">Get the bottles by Feb 17</button><button type="button" class="quiet" id="reset">Start over</button></div>
 </section>
 <section class="shelf">
  <p style="margin-bottom:26px">Drag the date to see what we'd have by then if we ordered everything today.</p>
@@ -93,31 +88,22 @@ footer{background:var(--navy);color:var(--white);padding:36px var(--pad);display
 </section>
 <section class="buy"><h2 id="bh"></h2><ul id="bl"></ul><p id="bp"></p></section>
 <section class="nums"><h2>Change anything</h2><p>What happens if a supplier takes two more weeks? Or if the count in the warehouse was wrong? Try it and look at the shelf.</p>
- <div class="scroll"><table><thead><tr><th>Material</th><th>We need</th><th>We have</th><th>Always keep</th><th>On the way</th><th>Gets here</th><th>Supplier takes, in days</th><th>Smallest order</th></tr></thead><tbody id="tb"></tbody></table></div></section>
-<section class="qa"><h2>Good questions to ask</h2>
- <dl>
- <dt>Why buy 25 kg of glycerin if we're only missing 13.2?</dt><dd>Because the supplier doesn't sell less than 25. The rest stays for the next batch.</dd>
- <dt>We have enough jars. Why are they a problem?</dt><dd>We have 500 and 2,500 are coming, so the count is fine. But they get here on Feb 26 and we fill on Feb 22.</dd>
- <dt>Why do ingredients have to be here before the packaging?</dt><dd>We mix first and fill a week later. The jars can wait, the glycerin can't.</dd>
- <dt>Two products use niacinamide. Who gets it?</dt><dd>The cream, because it goes first. It uses 6.6 of the 7 kg we have, so the new order is really for the serum.</dd>
- </dl>
- <p class="small">1,000 creams take 55 kg of mix: 6% glycerin, 4% niacinamide, 8% shea butter, 1% preservative. 1,000 serums take 33 kg: 5% glycerin, 5% niacinamide, 1% hyaluronic acid, 1% preservative. The rest is mostly water. This doesn't count waste, holidays or late trucks. The quantities and dates match the same plan in Odoo.</p>
-</section>
+ <div class="scroll"><table><thead><tr><th>Material</th><th>We need</th><th>We have</th><th>Always keep</th><th>On the way</th><th>Gets here</th><th>Supplier takes, in days</th><th>Smallest order</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="small">Every bottle takes 160 g of sauce, and both sauces use the same bottle, cap and band. Mango habanero is 35% mango puree, 25% vinegar, 15% habanero mash, 3% salt and 2% garlic. Chipotle is 20% vinegar, 15% chipotle, 3% salt and 2% garlic. The rest is water. We cook first and bottle a week later. This doesn't count waste, holidays or late trucks.</p></section>
 </main>
 <footer><span>Juan Pablo Ramírez, Mexico City</span><a href="mailto:jprc007@gmail.com">jprc007@gmail.com</a></footer>
 <script>
 const D0={cq:3000,cd:'2027-02-22',sq:2000,sd:'2027-03-08',td:'2026-12-29',win:21};
-// name, unit, cream, serum, stage (b = mixing, f = filling), on hand, safety, on order, arrives, lead, moq, price
-const M0=[['Shea butter','kg',.08,0,'b',0,0,0,'',35,25,14],['Niacinamide','kg',.04,.05,'b',7,0,0,'',42,5,28],['Hyaluronic acid','kg',0,.01,'b',.2,0,0,'',42,1,180],['Glycerin','kg',.06,.05,'b',5,5,0,'',14,25,4],['Preservative','kg',.01,.01,'b',3,.5,0,'',21,2,35],
-['Cream jar','pc',1,0,'f',500,0,2500,'2027-02-26',49,2500,.55],['Cream lid','pc',1,0,'f',0,0,0,'',35,3000,.18],['Cream carton','pc',1,0,'f',0,0,0,'',28,1000,.19],['Cream label','pc',1,0,'f',0,0,0,'',21,5000,.06],
-['Serum bottle','pc',0,1,'f',800,0,0,'',49,3000,.42],['Serum dropper','pc',0,1,'f',2600,500,0,'',35,2000,.28],['Serum carton','pc',0,1,'f',300,200,0,'',28,1000,.18],['Serum label','pc',0,1,'f',0,0,0,'',21,2500,.06],['Shipping case','pc',.05,.05,'f',100,50,0,'',14,100,.95]];
+// name, unit, mango, chipotle, stage (b = cooking, f = bottling), on hand, safety, on order, arrives, lead, moq, price
+const M0=[['Mango puree','kg',.35,0,'b',0,0,0,'',35,200,2.5],['Habanero mash','kg',.15,0,'b',0,0,0,'',28,100,6],['Chipotle','kg',0,.15,'b',20,0,0,'',42,25,14],['Vinegar','kg',.25,.2,'b',60,20,0,'',14,200,1.2],['Garlic powder','kg',.02,.02,'b',10,0,0,'',28,25,9],['Salt','kg',.03,.03,'b',40,10,0,'',14,25,.8],
+['Bottle','pc',1,1,'f',500,0,4500,'2027-02-26',49,4500,.42],['Cap','pc',1,1,'f',0,0,0,'',35,5000,.11],['Shrink band','pc',1,1,'f',1000,0,0,'',21,5000,.03],['Mango label','pc',1,0,'f',0,0,0,'',21,5000,.06],['Chipotle label','pc',0,1,'f',2600,500,0,'',21,2500,.06],['Shipping case','pc',.05,.05,'f',100,50,0,'',14,100,.95]];
 const K=['name','unit','c','s','stage','oh','ss','oo','arr','lt','moq','price'];
 let d,mats; const $=i=>document.getElementById(i);
 const day=s=>s?Math.round(Date.parse(s+'T00:00:00Z')/864e5):NaN, fmt=n=>new Date(n*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const r2=x=>Math.round(x*100)/100, num=(x,u)=>x.toLocaleString('en-US',{maximumFractionDigits:u==='kg'?2:0})+(u==='kg'?' kg':''), usd=x=>'$'+Math.round(x).toLocaleString('en-US');
 const MIX=7,cnt=n=>n+(n===1?' material':' materials');
 function plan(m){
-  const t=day(d.td),cf=day(d.cd),sf=day(d.sd),off=m.stage==='b'?MIX:0,ck=m.stage==='b'?.055:1,sk=m.stage==='b'?.033:1;
+  const t=day(d.td),cf=day(d.cd),sf=day(d.sd),off=m.stage==='b'?MIX:0,ck=m.stage==='b'?.16:1,sk=ck;
   const ev=[{p:'c',t:cf-off,q:r2(d.cq*ck*m.c)},{p:'s',t:sf-off,q:r2(d.sq*sk*m.s)}].filter(e=>e.q>0).sort((a,b)=>a.t-b.t);
   const need=r2(ev.reduce((a,e)=>a+e.q,0)),arr=m.oo>0?day(m.arr):NaN;
   const short=Math.max(0,r2(need+(need?m.ss:0)-m.oh-m.oo));
@@ -135,13 +121,12 @@ function plan(m){
 
 // drawing for each material, 100 x 130, standing on the shelf
 const S={
-'Cream jar':'M10 72q0-8 8-8h64q8 0 8 8v44q0 14-14 14H24q-14 0-14-14z','Cream lid':'M12 100q0-8 8-8h60q8 0 8 8v30H12z',
-'Cream carton':'M14 46h72v84H14z','Cream label':'M8 84h84v46H8z','Serum bottle':'M40 34h20v16q18 5 18 24v46q0 10-10 10H32q-10 0-10-10V74q0-19 18-24z',
-'Serum dropper':'M38 20q0-12 12-12t12 12v22h6v18H55v62l-5 8-5-8V60H32V42h6z','Serum carton':'M26 22h48v108H26z','Serum label':'M20 74h60v56H20z','Shipping case':'M4 58h92v72H4z',
-'Shea butter':'M12 50h76l-7 80H19z','Niacinamide':'M20 40l8-14h44l8 14q10 44 4 90H16q-6-46 4-90z','Hyaluronic acid':'M34 62h32v10q10 4 10 16v34q0 8-8 8H32q-8 0-8-8V88q0-12 10-16z','Glycerin':'M12 24q38-10 76 0v100q-38 12-76 0z','Preservative':'M30 44h22v14h20q10 0 10 10v52q0 10-10 10H28q-10 0-10-10V68q0-10 12-10z'};
-const X={'Cream jar':'M10 78h80','Cream lid':'M12 112h76','Cream carton':'M14 64h72','Cream label':'M22 100h56M22 113h34','Serum bottle':'M22 88h56','Serum dropper':'M32 60h36','Serum carton':'M26 38h48','Serum label':'M30 92h40M30 106h24','Shipping case':'M50 58v72M4 80h92','Shea butter':'M14 68h72','Niacinamide':'M20 40h60','Hyaluronic acid':'M24 96h52','Glycerin':'M12 56q38 10 76 0M12 92q38 10 76 0','Preservative':'M60 74h12v24H60z'};
-const PK=['Cream jar','Cream lid','Cream label','Cream carton','Shipping case','Serum bottle','Serum dropper','Serum label','Serum carton'],IN=['Shea butter','Glycerin','Niacinamide','Preservative','Hyaluronic acid'];
-const PL={'Cream jar':'cream jars','Cream lid':'cream lids','Cream carton':'cream cartons','Cream label':'cream labels','Serum bottle':'serum bottles','Serum dropper':'droppers','Serum carton':'serum cartons','Serum label':'serum labels','Shipping case':'shipping cases'};
+'Bottle':'M41 4h18v26q0 8 8 16 7 8 7 18v56q0 10-10 10H36q-10 0-10-10V64q0-10 7-18 8-8 8-16z','Cap':'M30 92q0-6 6-6h28q6 0 6 6v38H30z','Shrink band':'M26 88h48v42H26z',
+'Mango label':'M10 72h80v58H10z','Chipotle label':'M10 72h80v58H10z','Shipping case':'M4 58h92v72H4z',
+'Mango puree':'M12 50h76l-7 80H19z','Habanero mash':'M12 24q38-10 76 0v100q-38 12-76 0z','Chipotle':'M20 40l8-14h44l8 14q10 44 4 90H16q-6-46 4-90z','Vinegar':'M30 34h22v14h20q10 0 10 10v62q0 10-10 10H28q-10 0-10-10V58q0-10 12-10z','Garlic powder':'M34 62h32v10q10 4 10 16v34q0 8-8 8H32q-8 0-8-8V88q0-12 10-16z','Salt':'M24 62l7-12h38l7 12q8 32 3 68H21q-5-36 3-68z'};
+const X={'Bottle':'M26 74h48M26 112h48M41 16h18','Cap':'M40 92v32M50 92v32M60 92v32','Shrink band':'M26 100h48','Mango label':'M22 90h56M22 106h34','Chipotle label':'M22 90h56M22 106h34','Shipping case':'M50 58v72M4 80h92','Mango puree':'M14 68h72','Habanero mash':'M12 56q38 10 76 0M12 92q38 10 76 0','Chipotle':'M20 40h60','Vinegar':'M60 66h12v28H60z','Garlic powder':'M24 96h52','Salt':'M24 62h52'};
+const PK=['Bottle','Cap','Shrink band','Mango label','Chipotle label','Shipping case'],IN=['Mango puree','Habanero mash','Chipotle','Vinegar','Garlic powder','Salt'];
+const PL=Object.fromEntries(PK.map(n=>[n,n.toLowerCase()+'s']));
 const nm=m=>PL[m.name]||m.name.toLowerCase(),many=m=>!!PL[m.name],qty=(x,m)=>num(x,m.unit)+(m.unit==='kg'?' of ':' ')+nm(m);
 const wd=n=>new Date(n*864e5).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});
 const days=n=>n+(n===1?' day':' days');
@@ -149,32 +134,32 @@ let cur=null;
 function shelf(P){
   const t=day(d.td),D=+$('sl').value;
   $('dl').textContent=fmt(D);
-  const cf=day(d.cd),sf=day(d.sd),what=[D===cf-MIX&&d.cq>0?'we mix the cream':'',D===cf&&d.cq>0?'we fill the cream':'',D===sf-MIX&&d.sq>0?'we mix the serum':'',D===sf&&d.sq>0?'we fill the serum':''].filter(Boolean);
+  const cf=day(d.cd),sf=day(d.sd),what=[D===cf-MIX&&d.cq>0?'we cook the mango habanero':'',D===cf&&d.cq>0?'we bottle the mango habanero':'',D===sf-MIX&&d.sq>0?'we cook the chipotle':'',D===sf&&d.sq>0?'we bottle the chipotle':''].filter(Boolean);
   const late=[];
   const cell=n=>{const {m,o}=P.find(x=>x.m.name===n),off=m.stage==='b'?MIX:0;
     let have=m.oh;if(m.oo>0&&day(m.arr)<=D)have+=m.oo;if(o.buy&&t+m.lt<=D)have+=o.buy;have=r2(have);
-    let due=0;if(cf-off<=D)due+=r2(d.cq*(m.stage==='b'?.055:1)*m.c);if(sf-off<=D)due+=r2(d.sq*(m.stage==='b'?.033:1)*m.s);
+    let due=0;if(cf-off<=D)due+=r2(d.cq*(m.stage==='b'?.16:1)*m.c);if(sf-off<=D)due+=r2(d.sq*(m.stage==='b'?.16:1)*m.s);
     const bad=r2(due)>have,k=o.need?Math.min(1,have/o.need):1;if(bad)late.push(m);
     const id='c'+n.replace(/ /g,''),h=130*k;
-    return {svg:`<div class="item"><svg viewBox="0 0 100 130" aria-hidden="true"><clipPath id="${id}"><path d="${S[n]}"/></clipPath><path d="${S[n]}" fill="#fff"/><g clip-path="url(#${id})"><rect class="lvl" x="0" width="100" y="${130-h}" height="${h}" fill="${bad?'#F0412A':'#1B35C4'}"/></g><path d="${X[n]}" fill="none" stroke="${k===1?'#fff':'#101C5E'}" stroke-width="3" opacity=".75"/><path d="${S[n]}" fill="none" stroke="${bad?'#F0412A':'#1B35C4'}" stroke-width="4" stroke-linejoin="round"/></svg></div>`,
+    return {svg:`<div class="item"><svg viewBox="0 0 100 130" aria-hidden="true"><clipPath id="${id}"><path d="${S[n]}"/></clipPath><path d="${S[n]}" fill="#fff"/><g clip-path="url(#${id})"><rect class="lvl" x="0" width="100" y="${130-h}" height="${h}" fill="${bad?'#E3301B':'#0B5136'}"/></g><path d="${X[n]}" fill="none" stroke="${k===1?'#fff':'#062B1D'}" stroke-width="3" opacity=".75"/><path d="${S[n]}" fill="none" stroke="${bad?'#E3301B':'#0B5136'}" stroke-width="4" stroke-linejoin="round"/></svg></div>`,
       tx:`<div${bad?' class="bad"':''}><b>${n}</b>${k===1?'all here':num(have,m.unit).replace(' kg','')+' of '+num(o.need,m.unit)}</div>`};};
   const mk=(L,c)=>{const z=L.map(cell);return `<div class="row ${c}" style="--n:${L.length}">${z.map(x=>x.svg).join('')}</div><div class="names ${c}" style="--n:${L.length}">${z.map(x=>x.tx).join('')}</div>`};
   const mob=innerWidth<=760;
-  $('shelves').innerHTML=(mob?mk(PK.slice(0,5),'')+mk(PK.slice(5),''):mk(PK,''))+(mob?mk(IN.slice(0,3),'')+mk(IN.slice(3),''):mk(IN,''));
+  $('shelves').innerHTML=(mob?mk(PK.slice(0,3),'')+mk(PK.slice(3),''):mk(PK,''))+(mob?mk(IN.slice(0,3),'')+mk(IN.slice(3),''):mk(IN,''));
   $('dn').textContent=(what.length?wd(D)+', the day '+what.join(' and '):wd(D))+(late.length?'. Missing: '+late.map(nm).join(', ')+'.':what.length?'. Everything we need is here.':'.');
 }
 function render(keep){
   const P=mats.map(m=>({m,o:plan(m)})),t=day(d.td),cf=day(d.cd),sf=day(d.sd);
   const L=P.filter(x=>x.o.lateDays>0).sort((a,b)=>b.o.lateDays-a.o.lateDays);
-  if(L.length){const {m,o}=L[0],f=o.prod==='c'?'cream':'serum',mix=m.stage==='b',n=o.end;
+  if(L.length){const {m,o}=L[0],f=o.prod==='c'?'mango habanero':'chipotle',mix=m.stage==='b',n=o.end;
     $('h').textContent=`The ${nm(m)} ${many(m)?'are':'is'} ${days(o.lateDays)} late.`;
-    $('why').textContent=`${many(m)?'They get':'It gets'} here on ${fmt(n+o.lateDays)}${o.exp?'':', even if we order today,'} and we ${mix?'mix':'fill'} the ${f} on ${fmt(n)}. Either the supplier moves faster or the launch waits.${L.length>1?` ${L.length-1===1?'One more material is':L.length-1+' more materials are'} late too.`:''}`;
+    $('why').textContent=`${many(m)?'They get':'It gets'} here on ${fmt(n+o.lateDays)}${o.exp?'':', even if we order today,'} and we ${mix?'cook':'bottle'} the ${f} on ${fmt(n)}. Either the supplier moves faster or the launch waits.${L.length>1?` ${L.length-1===1?'One more material is':L.length-1+' more materials are'} late too.`:''}`;
   }else{$('h').textContent='Everything gets here in time.';$('why').textContent='As long as the orders below go out on their dates, nothing stops the launch.';}
   const lo=t,hi=Math.max(cf,sf,t)+7,s=$('sl');s.min=lo;s.max=hi;
   if(!keep||cur===null)cur=Math.min(hi,Math.max(lo,cf));cur=Math.min(hi,Math.max(lo,cur));s.value=cur;
-  const ms=[[cf-MIX,'mix cream',d.cq],[cf,'fill cream',d.cq],[sf-MIX,'mix serum',d.sq],[sf,'fill serum',d.sq]].filter(x=>x[2]>0&&x[0]>=lo).sort((a,b)=>a[0]-b[0]);
+  const ms=[[cf-MIX,'cook mango',d.cq],[cf,'bottle mango',d.cq],[sf-MIX,'cook chipotle',d.sq],[sf,'bottle chipotle',d.sq]].filter(x=>x[2]>0&&x[0]>=lo).sort((a,b)=>a[0]-b[0]);
   const by={};ms.forEach(x=>(by[x[0]]=by[x[0]]||[]).push(x[1]));
-  $('marks').innerHTML=Object.entries(by).map(([k,v])=>`<span${v.some(x=>x.startsWith('fill'))?'':' class="m"'} style="left:${(k-lo)/(hi-lo)*100}%">${v.join(', ')}</span>`).join('');
+  $('marks').innerHTML=Object.entries(by).map(([k,v])=>`<span${v.some(x=>x.startsWith('bottle'))?'':' class="m"'} style="left:${(k-lo)/(hi-lo)*100}%">${v.join(', ')}</span>`).join('');
   shelf(P);
   const now=P.filter(x=>x.o.st==='now'||x.o.st==='late').sort((a,b)=>a.o.by-b.o.by),later=P.filter(x=>x.o.st==='later').sort((a,b)=>a.o.by-b.o.by),sum=a=>usd(a.reduce((q,x)=>q+x.o.cost,0));
   $('bh').textContent=now.length?`Buy ${now.length===1?'this':'these '+now.length} first`:'Nothing to buy yet';
@@ -189,7 +174,7 @@ function reset(){d={...D0};mats=M0.map(r=>Object.fromEntries(K.map((k,i)=>[k,r[i
 F.forEach(k=>$(k).addEventListener('change',e=>{const v=e.target.value;if(typeof D0[k]==='number')d[k]=Math.max(0,+v||0);else if(v)d[k]=v;sync();render(k==='td');}));
 $('sl').addEventListener('input',()=>{cur=+$('sl').value;shelf(mats.map(m=>({m,o:plan(m)})));});
 $('tb').addEventListener('change',e=>{const {i,k}=e.target.dataset;if(!k)return;const v=e.target.value,m=mats[i];if(k==='arr'){if(v)m.arr=v;}else{m[k]=Math.max(0,+v||0);if(k==='oo'&&m.oo>0&&!m.arr)m.arr=d.td;}render(true);const n=$('tb').querySelector(`[data-i="${i}"][data-k="${k}"]`);if(n)n.focus();});
-$('fix').onclick=()=>{mats.find(m=>m.name==='Cream jar').arr='2027-02-17';render(true);};
+$('fix').onclick=()=>{mats.find(m=>m.name==='Bottle').arr='2027-02-17';render(true);};
 $('reset').onclick=reset;
 let w=innerWidth<=760;addEventListener('resize',()=>{if((innerWidth<=760)!==w){w=!w;render(true);}});
 reset();
