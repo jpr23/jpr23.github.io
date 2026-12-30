@@ -67,7 +67,7 @@ footer{background:var(--navy);color:var(--white);padding:36px var(--pad);display
  .names{font-size:12.5px}.marks{font-size:13px}.marks span{width:54px}.marks .m{font-size:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.res{background:#0B5136;color:#fff;padding:18px 20px;margin:22px 0 26px;border-radius:14px;display:flex;flex-direction:column;gap:6px;max-width:720px}
+.res{background:#0B5136;color:#fff;padding:18px 20px;margin:22px 0 26px;border-radius:14px;display:flex;flex-direction:column;gap:6px}
 @media(min-width:761px){.res{position:sticky;top:12px;z-index:2}}
 .res strong{font-size:1.25rem}
 .res a{color:#fff;text-decoration:underline;align-self:flex-start;padding:6px 0}
@@ -170,7 +170,7 @@ function render(keep,typing){
   $('bh').textContent=now.length?`Buy ${now.length===1?'this':'these '+now.length} first`:'Nothing to buy yet';
   $('bl').innerHTML=now.map(({m,o})=>`<li>${qty(o.buy,m)}<span>${o.st==='late'?'should have been ordered '+fmt(o.by):'order by '+fmt(o.by)}</span><span>${usd(o.cost)}</span></li>`).join('');
   $('bp').textContent=(now.length?`That's ${sum(now)} before tax. `:'')+(later.length?`The rest can wait: ${later.map(({m,o})=>`${nm(m)} by ${fmt(o.by)}`).join(', ')}. Another ${sum(later)}.`:'');
-  $('rh').textContent=$('h').textContent;$('rb').textContent=now.length?`Order first: ${now.map(({m,o})=>`${qty(o.buy,m)} ${o.st==='late'?'(should have been ordered '+fmt(o.by)+')':'by '+fmt(o.by)}`).join(', ')}.`:'Nothing to buy yet.';
+  $('rh').textContent=$('h').textContent;$('rb').textContent=now.length?`Order first: ${now.map(({m,o})=>`${qty(o.buy,m)} ${o.st==='late'?'(should have been ordered '+fmt(o.by)+')':'by '+fmt(o.by)}`).join(', ')}. `:'';if(later.length)$('rb').textContent+=`${now.length?'Then':'Order'}: ${later.map(({m,o})=>`${qty(o.buy,m)} by ${fmt(o.by)}`).join(', ')}. `;$('rb').textContent+=now.length+later.length?`Total: ${sum(now.concat(later))} before tax.`:'Nothing to buy yet.';
   if(typing)return;
   const inp=(m,k,ty='number')=>`<input type="${ty}" ${ty==='number'?'min="0" step="any"':''} data-i="${mats.indexOf(m)}" data-k="${k}" value="${m[k]}" aria-label="${m.name}, ${({oh:'we have',ss:'always keep',oo:'on the way',arr:'gets here',lt:'supplier takes, days',moq:'smallest order'})[k]}">`;
   $('tb').innerHTML=PK.concat(IN).map(n=>P.find(x=>x.m.name===n)).map(({m,o})=>`<tr><td>${m.name}</td><td>${num(o.need,m.unit)}</td><td>${inp(m,'oh')}</td><td>${inp(m,'ss')}</td><td>${inp(m,'oo')}</td><td>${m.oo>0?inp(m,'arr','date'):''}</td><td>${inp(m,'lt')}</td><td>${inp(m,'moq')}</td></tr>`).join('');
